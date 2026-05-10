@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامج الامتحانات - الفصل الثاني 2025/2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: #ffffff;
+    color: #e8e8e8;
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #ffffff 0%, #64b378 100%);
+    border-bottom: 1px solid #ffffff;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.5px;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+    color: #8890a4;
+  }
+
+  .accent { color: #4e9af1; }
+
+  .search-wrap {
+    max-width: 700px;
+    margin: 2.5rem auto 0;
+    padding: 0 1.5rem;
+    position: relative;
+  }
+
+  .search-icon {
+    position: absolute;
+    right: 2.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #4e9af1;
+    font-size: 1.2rem;
+    pointer-events: none;
+  }
+
+  #searchInput {
+    width: 100%;
+    padding: 1rem 3.2rem 1rem 1.2rem;
+    background: #ffffff;
+    border: 1.5px solid #2e3548;
+    border-radius: 12px;
+    color: #e8e8e8;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.05rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  #searchInput:focus {
+    border-color: #4ef1e3;
+    box-shadow: 0 0 0 3px rgba(78,154,241,0.12);
+  }
+
+  #searchInput::placeholder { color: #4a5068; }
+
+  .stats-bar {
+    max-width: 1100px;
+    margin: 2rem auto 0;
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: #ffffff;
+    border: 1px solid #2a3045;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    color: #8890a4;
+  }
+
+  .stat-pill strong { color: #4e9af1; }
+
+  .main {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem 4rem;
+  }
+
+  .section-label {
+    font-size: 0.8rem;
+    color: #01040f;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .day-group {
+    margin-bottom: 2.5rem;
+  }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #1e2333;
+  }
+
+  .day-date {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #030000;
+  }
+
+  .day-name {
+    font-size: 1rem;
+    color: #010811;
+    background: rgba(78,154,241,0.1);
+    padding: 0.2rem 0.7rem;
+    border-radius: 6px;
+  }
+
+  .session-label {
+    font-size: 0.78rem;
+    color: #010718;
+    background: #3f528a;
+    border: 1px solid #2a3045;
+    padding: 0.2rem 0.7rem;
+    border-radius: 6px;
+    margin-right: auto;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .exam-card {
+    background: #f0f3f2;
+    border: 1px solid #000000;
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: default;
+  }
+
+  .exam-card:hover {
+    border-color: #000000;
+    transform: translateY(-1px);
+  }
+
+  .exam-card.highlight {
+    border-color: #4e9af1;
+    background: rgba(78,154,241,0.07);
+  }
+
+  .course-code {
+    font-size: 0.75rem;
+    color: #074617;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.35rem;
+  }
+
+  .course-name {
+    font-size: 0.95rem;
+    color: #00030a;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 0.6rem;
+  }
+
+  .exam-meta {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .meta-tag {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 5px;
+    font-weight: 500;
+  }
+
+  .meta-date {
+    background: #98bb9d;
+    color: #000000;
+    border: 1px solid #2a3a55;
+  }
+
+  .meta-time {
+    background: #98bb9d;
+    color: #020000;
+    border: 1px solid #000000;
+  }
+
+  .meta-session {
+    background: #98bb9d;
+    color: #0e0600;
+    border: 1px solid #3a2e26;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 5rem 2rem;
+    color: #00020a;
+  }
+
+  .no-results .icon { font-size: 3rem; margin-bottom: 1rem; }
+  .no-results h3 { font-size: 1.1rem; color: #6a7290; margin-bottom: 0.5rem; }
+  .no-results p { font-size: 0.9rem; }
+
+  #resultsCount {
+    font-size: 0.9rem;
+    color: #8890a4;
+    margin-bottom: 1.5rem;
+  }
+
+  #resultsCount strong { color: #4e9af1; }
+
+  .session-group { margin-bottom: 1.5rem; }
+
+  .session-header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.82rem;
+    color: #000207;
+  }
+
+  .session-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #c8906a;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.4rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>📅 برنامج الامتحانات النهائية <span class="accent">2025/2026</span></h1>
+  <p>الفصل الدراسي الثاني — الكلية الذكية الجامعية للتعليم الحديث</p>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="ابحث عن اسم المادة أو رقم المساق..." oninput="doSearch(this.value)" />
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-pill">إجمالي المساقات: <strong id="totalCount">0</strong></div>
+  <div class="stat-pill">أيام الامتحانات: <strong>14 يوم</strong></div>
+  <div class="stat-pill">من: <strong>14 مايو</strong> إلى <strong>4 يونيو 2026</strong></div>
+</div>
+
+<div class="main">
+  <div id="resultsCount"></div>
+  <div id="content"></div>
+</div>
+
+<script>
+const exams = [
+  {code:"100204",name:"أخلاقيات المهنة والسلامة العامة والمهنية",date:"14/05/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"100200",name:"دراسات في الفكر العربي والاسلامي",date:"16/05/2026",day:"السبت",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"510104",name:"القضية الفلسطينية",date:"16/05/2026",day:"السبت",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"145210",name:"قانون البينات",date:"16/05/2026",day:"السبت",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"141108",name:"اساسيات التشفير",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"141201",name:"نظم الاتصالات",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"143102",name:"سلوك المستهلك عبر الانترنت",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"143207",name:"ادارة الموارد البشرية",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"131225",name:"كفاءة وترشيد استهلاك الطاقة",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"111104",name:"تقنيات حديثة في علم الجلد التجميلي 1",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"110120",name:"كيماويات الشعر 1",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"124100",name:"مقدمة في المهن الهندسية",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"421106",name:"تاريخ الرسوم المتحركة وتصميم الشخصيات",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"137104",name:"أساسيات الإدارة المالية",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"137212",name:"التحليل المالي باستخدام الحاسوب",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"138102",name:"الفيلم الوثائقي",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"144100",name:"فن الكتابة والتعبير في اللغة الانجليزية",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"171212",name:"صحة نفسية نظري",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"145108",name:"مناهج البحث العلمي",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"131111",name:"مختبر التمديدات الكهربائية",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"134208",name:"مقدمة في الوسائط المتعددة",date:"17/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"134106",name:"تاريخ الفن",date:"17/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"113114",name:"اعداد الباترونات واسس تعديلها",date:"17/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"120206",name:"إنتاج المعجنات والمخبوزات",date:"17/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"120208",name:"إنتاج طعام 4",date:"17/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"142212",name:"عمارة وهيكلة الحاسب",date:"17/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"138210",name:"انتاج البرامج التلفزيونية والاذاعية",date:"17/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"171213",name:"تمريض جراحة وباطني 1 نظري",date:"17/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"172209",name:"علم الحركة (الميكانيكا الحيوية)",date:"17/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"420206",name:"محاسبة متوسطة (2)",date:"17/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"410102",name:"مبادئ الاقتصاد الجزئي",date:"17/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"421319",name:"التصميم الرقمي",date:"17/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"143204",name:"الاتصال التسويقي المتكامل",date:"17/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"145215",name:"دراسات قانونية مختارة",date:"18/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"131107",name:"مشغل الطاقة الشمسية",date:"18/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"172100",name:"احياء دقيقة",date:"18/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"171100",name:"أحياء دقيقة",date:"18/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"111205",name:"برتوكلات علاج البشرة 1",date:"18/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"110213",name:"تقنيات المكياج",date:"18/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"120104",name:"خدمة الطعام والشراب 2",date:"18/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"124209",name:"المخططات التنفيذية للديكور",date:"18/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"138208",name:"اللغة الانجليزية للسينما والتلفزيون",date:"18/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"138110",name:"مونتاج متقدم",date:"18/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"120106",name:"انتاج طعام 2",date:"18/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"100102",name:"مهارات حياتية",date:"18/05/2026",day:"الاثنين",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"145110",name:"القانون الدستوري",date:"18/05/2026",day:"الاثنين",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"110101",name:"العناية باليدين والقدمين 1",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"143100",name:"التجارة الالكترونية",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"131104",name:"مختبر الكترونيات 1",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"110222",name:"تصفيف الشعر وتسريحه",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"124212",name:"تكييف وتمديدات صحية",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"134102",name:"تصميم بالحاسوب 2",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"145209",name:"القانون الاداري",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"113102",name:"تصميم وتسويق مجموعة أزياء من الإيحاء",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"144102",name:"الترجمة والتدقيق اللغوي 1",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"420201",name:"محاسبة المنشآت المالية",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"138202",name:"إعداد البرامج وصناعة المحتوى",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"420102",name:"مبادئ المحاسبة (2)",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"137102",name:"مبادئ المحاسبة -2",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"137210",name:"محاسبة شركات",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"421108",name:"التشريح الفني",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"171700",name:"الفيزياء الطبية",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"143114",name:"نظم المعلومات التسويقية",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"138206",name:"تصوير الفيديو وفن الاضاءة",date:"19/05/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"113209",name:"رسم الباترونات الأساسية بالحاسوب",date:"19/05/2026",day:"الثلاثاء",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"171110",name:"تمريض صحة مجتمع نظري",date:"19/05/2026",day:"الثلاثاء",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"131217",name:"لغة انجليزية تقنية 2",date:"19/05/2026",day:"الثلاثاء",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"145112",name:"قانون الأحوال الشخصية",date:"19/05/2026",day:"الثلاثاء",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"138204",name:"التصميم الجرافيكي ومعالجة الصور",date:"20/05/2026",day:"الاربعاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"145106",name:"قانون العمل",date:"20/05/2026",day:"الاربعاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"110110",name:"كيمياء مستحضرات التجميل",date:"20/05/2026",day:"الاربعاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"421305",name:"التصوير بالزيت",date:"20/05/2026",day:"الاربعاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"131118",name:"التمديدات الكهربائية",date:"20/05/2026",day:"الاربعاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"144207",name:"مباديء العلاقات العامة في المؤسسات",date:"20/05/2026",day:"الاربعاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"142208",name:"الأنظمة المضمنة",date:"20/05/2026",day:"الاربعاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"120108",name:"أساسيات التغذية",date:"20/05/2026",day:"الاربعاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"171114",name:"اساسيات تمريض 2 نظري",date:"20/05/2026",day:"الاربعاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"131222",name:"تطبيقات الحاسوب في الطاقة المتجددة",date:"20/05/2026",day:"الاربعاء",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"510102",name:"مهارات في اللغة العربية 2",date:"20/05/2026",day:"الاربعاء",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"100101",name:"اللغة العربية",date:"20/05/2026",day:"الاربعاء",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"124210",name:"نماذج التصميم الداخلي",date:"20/05/2026",day:"الاربعاء",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"131227",name:"أنظمة تخزين الطاقة",date:"21/05/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"134110",name:"تايبوغرافي",date:"21/05/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"124102",name:"الرسم المعماري بواسطة الحاسوب",date:"21/05/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"110107",name:"إسعافات أولية",date:"21/05/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"141208",name:"تقنيات الدعم الفني",date:"21/05/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"141204",name:"ادارة انظمة تشغيل",date:"21/05/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"143200",name:"الادارة الاستراتيجية للتسويق الرقمي",date:"21/05/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"110103",name:"العناية بالبشرة 1",date:"21/05/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"110214",name:"تقنيات المساج للبشرة",date:"21/05/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"172102",name:"العلاج الطبيعي لأمراض العظام والكسور",date:"21/05/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"421201",name:"تقنيات معالجة الصور بالحاسوب",date:"21/05/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"137214",name:"الذكاء الاصطناعي في العلوم المالية",date:"21/05/2026",day:"الخميس",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"137107",name:"أساسيات البرمجة باستخدام بايثون",date:"21/05/2026",day:"الخميس",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"138106",name:"مكساج الأفلام",date:"21/05/2026",day:"الخميس",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"113104",name:"تصميم ورسم أزياء بالحاسوب AI",date:"21/05/2026",day:"الخميس",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"171211",name:"التواصل العلاجي وأخلاقيات المهنة الطبية",date:"21/05/2026",day:"الخميس",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"422102",name:"أنظمة المنطق الرقمي",date:"21/05/2026",day:"الخميس",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"420304",name:"المحاسبة الإدارية",date:"21/05/2026",day:"الخميس",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"410101",name:"مبادئ الاحصاء",date:"21/05/2026",day:"الخميس",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"134205",name:"مبادئ حفر وطباعة",date:"21/05/2026",day:"الخميس",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"510110",name:"أساسيات الحاسوب والبرمجة",date:"23/05/2026",day:"السبت",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"172108",name:"علم التشريح ووظائف الاعضاء للعلاج الطبيعي",date:"23/05/2026",day:"السبت",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"141209",name:"مختبر انظمة تشغيل",date:"23/05/2026",day:"السبت",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"100100",name:"استدراكي اللغة الانجليزية",date:"23/05/2026",day:"السبت",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"124104",name:"تصميم داخلي 1",date:"23/05/2026",day:"السبت",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"144202",name:"البرتوكول والإتكيت في العلاقات العامة",date:"23/05/2026",day:"السبت",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"100103",name:"اللغة الانجليزية",date:"23/05/2026",day:"السبت",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"144104",name:"الاستماع والمحادثة (2)",date:"23/05/2026",day:"السبت",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"520101",name:"مهارات في اللغة الإنجليزية 1",date:"23/05/2026",day:"السبت",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"520102",name:"مهارات في اللغة الإنجليزية 2",date:"23/05/2026",day:"السبت",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"137207",name:"مبادئ الاحصاء",date:"24/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"138108",name:"كتابة السيناريو",date:"24/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"420204",name:"المحاسبة الحكومية",date:"24/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"144206",name:"تجنيد الأموال وتمويل المشاريع",date:"24/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"144108",name:"القراءة في اللغة الانجليزية",date:"24/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"171208",name:"تمريض أطفال نظري",date:"24/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"131114",name:"تكنولوجيا الطاقة المتجددة 2",date:"24/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"134202",name:"تصميم جرافيك 2",date:"24/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"134108",name:"تصوير ضوئي",date:"24/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"124201",name:"الرسم باستخدام الحاسوب",date:"24/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"110119",name:"مهارات عملية متخصصة 2",date:"24/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"110205",name:"تقنيات قص الشعر ومعالجته",date:"24/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"141102",name:"شبكات الحاسوب",date:"24/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"143103",name:"إدارة المبيعات والبيع الشخصي",date:"24/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"172201",name:"العلاج الكهربائي والفيزيائي",date:"24/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"421104",name:"نظرية اللون",date:"24/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"171102",name:"علم التشريح ووظائف الأعضاء (1)",date:"24/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"421302",name:"الرسوم المتحركة ثلاثية الأبعاد (1)",date:"24/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"137202",name:"تطبيقات محاسبية محوسبة - 2",date:"25/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"143108",name:"العلامة التجارية والهوية البصرية",date:"25/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"421204",name:"تصميم الوسائط الإعلانية",date:"25/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"410109",name:"برمجة الحاسوب",date:"25/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"144204",name:"إدارة الفعاليات",date:"25/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"124204",name:"تكنولوجيا البيئة الداخلية",date:"25/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"113108",name:"تسويق الأزياء",date:"25/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"171104",name:"علم التغذية للتمريض",date:"25/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"134101",name:"مبادئ التصميم الجرافيكي",date:"25/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"110203",name:"مقدمة في علم وظائف الأعضاء",date:"25/05/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"131102",name:"الكترونيات 1",date:"25/05/2026",day:"الاثنين",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"141211",name:"مختبر شبكات حاسوب",date:"25/05/2026",day:"الاثنين",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"100115",name:"مهارات رقمية",date:"25/05/2026",day:"الاثنين",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"111102",name:"علم الأمراض الجلدية وعلاجها",date:"25/05/2026",day:"الاثنين",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"410301",name:"الذكاء الاصطناعي في الأعمال",date:"25/05/2026",day:"الاثنين",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"143206",name:"تطبيقات في التصميم الجرافيكي والمونتاج",date:"25/05/2026",day:"الاثنين",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"131128",name:"الرسم الهندسي باستخدام الحاسوب",date:"25/05/2026",day:"الاثنين",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"110114",name:"علم الجمال",date:"31/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"141205",name:"مواضيع خاصة 1",date:"31/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"171101",name:"أساسيات تمريض نظري (1)",date:"31/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"111207",name:"علم الأدوية لطلبة علم التجميل",date:"31/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"410106",name:"شبكات الحاسوب",date:"31/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"171800",name:"علم الامراض",date:"31/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"124208",name:"حساب الكميات والمواصفات/الديكور",date:"31/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"171203",name:"علم التشريح ووظائف الاعضاء (2)",date:"31/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"131116",name:"مختبر تكنولوجيا الطاقة المتجددة 2",date:"31/05/2026",day:"الاحد",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"100107",name:"ريادة أعمال 2",date:"31/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"100110",name:"ريادة اعمال",date:"31/05/2026",day:"الاحد",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"113110",name:"تقنيات خياطة ملابس نسائية",date:"01/06/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"110224",name:"ادارة مراكز التجميل وخدمة الزبائن",date:"01/06/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"120107",name:"اللغة الإنجليزية في الفنادق والمطاعم",date:"01/06/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"145203",name:"مصادر الالتزام",date:"01/06/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"172207",name:"العلاج اليدوي والمساج",date:"01/06/2026",day:"الاثنين",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"110108",name:"تقنيات المساج والتجميل",date:"01/06/2026",day:"الاثنين",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"113112",name:"تفصيل وخياطة ملابس الأطفال",date:"01/06/2026",day:"الاثنين",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"171109",name:"اللغة الانجليزية الطبية",date:"01/06/2026",day:"الاثنين",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"124202",name:"مهارات العمل عن بعد",date:"01/06/2026",day:"الاثنين",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"111108",name:"مصطلحات في البشرة والعناية الجلدية",date:"01/06/2026",day:"الاثنين",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"120205",name:"محاسبة تكاليف الطعام والشراب",date:"02/06/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"134206",name:"تصميم بالحاسوب 4",date:"02/06/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"111203",name:"مشاكل البشرة الشائعة",date:"02/06/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"171107",name:"اساسيات تمريض 2 مختبر",date:"02/06/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"113106",name:"انشاء ماركة في عالم الأزياء",date:"02/06/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"145102",name:"قانون الاراضي",date:"02/06/2026",day:"الثلاثاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"143205",name:"الاعلان الرقمي",date:"02/06/2026",day:"الثلاثاء",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"100201",name:"الثقافة الرياضية",date:"02/06/2026",day:"الثلاثاء",session:"الثانية",time:"12:00 - 14:00"},
+  {code:"100208",name:"مكافحة الفساد تحديات وحلول",date:"03/06/2026",day:"الاربعاء",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"171200",name:"كيمياء عامة",date:"04/06/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"137213",name:"أمن وحماية نظم المعلومات",date:"04/06/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"145206",name:"قانون الاجراءات الجزائية",date:"04/06/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"141104",name:"الاختراق الاخلاقي",date:"04/06/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"},
+  {code:"141110",name:"لغات برمجة",date:"04/06/2026",day:"الخميس",session:"الأولى",time:"09:30 - 11:30"}
+];
+
+document.getElementById('totalCount').textContent = exams.length;
+
+function normalize(str) {
+  return str.replace(/[أإآا]/g, 'ا')
+            .replace(/[ىي]/g, 'ي')
+            .replace(/ة/g, 'ه')
+            .replace(/\s+/g,' ').trim().toLowerCase();
+}
+
+function doSearch(q) {
+  const query = normalize(q.trim());
+  const filtered = query.length === 0 ? exams : exams.filter(e =>
+    normalize(e.name).includes(query) || e.code.includes(query)
+  );
+  render(filtered, q.trim());
+}
+
+function render(list, query) {
+  const content = document.getElementById('content');
+  const countEl = document.getElementById('resultsCount');
+
+  if (list.length === 0) {
+    countEl.innerHTML = '';
+    content.innerHTML = `<div class="no-results">
+      <div class="icon">🔍</div>
+      <h3>لا توجد نتائج</h3>
+      <p>جرب البحث بكلمات مختلفة أو رقم المساق</p>
+    </div>`;
+    return;
+  }
+
+  if (query) {
+    countEl.innerHTML = `تم العثور على <strong>${list.length}</strong> نتيجة للبحث عن "<strong>${query}</strong>"`;
+  } else {
+    countEl.innerHTML = `جميع المساقات — <strong>${list.length}</strong> مساق`;
+  }
+
+  const byDay = {};
+  list.forEach(e => {
+    if (!byDay[e.date]) byDay[e.date] = { day: e.day, sessions: {} };
+    if (!byDay[e.date].sessions[e.session]) byDay[e.date].sessions[e.session] = [];
+    byDay[e.date].sessions[e.session].push(e);
+  });
+
+  let html = '';
+  Object.keys(byDay).sort((a,b) => {
+    const [da,ma,ya] = a.split('/').map(Number);
+    const [db,mb,yb] = b.split('/').map(Number);
+    return new Date(ya,ma-1,da) - new Date(yb,mb-1,db);
+  }).forEach(date => {
+    const { day, sessions } = byDay[date];
+    const [d,m,y] = date.split('/');
+    const months = ['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    html += `<div class="day-group">
+      <div class="day-header">
+        <span class="day-date">${parseInt(d)} ${months[parseInt(m)]} ${y}</span>
+        <span class="day-name">${day}</span>
+      </div>`;
+
+    ['الأولى','الثانية'].forEach(sess => {
+      if (!sessions[sess]) return;
+      const timeLabel = sess === 'الأولى' ? '09:30 - 11:30' : '12:00 - 14:00';
+      html += `<div class="session-group">
+        <div class="session-header">
+          <span class="session-dot"></span>
+          الجلسة ${sess} — ${timeLabel}
+        </div>
+        <div class="cards-grid">`;
+      sessions[sess].forEach(e => {
+        html += `<div class="exam-card${query ? ' highlight' : ''}">
+          <div class="course-code">${e.code}</div>
+          <div class="course-name">${e.name}</div>
+          <div class="exam-meta">
+            <span class="meta-tag meta-date">📅 ${e.date}</span>
+            <span class="meta-tag meta-time">⏰ ${e.time}</span>
+            <span class="meta-tag meta-session">الجلسة ${e.session}</span>
+          </div>
+        </div>`;
+      });
+      html += `</div></div>`;
+    });
+
+    html += `</div>`;
+  });
+
+  content.innerHTML = html;
+}
+
+render(exams, '');
+</script>
+</body>
+</html>
